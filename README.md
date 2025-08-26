@@ -1,6 +1,28 @@
 # E2E Automation Tests for saucedemo.com
 
-This repository contains end-to-end (E2E) automated tests for [saucedemo.com](https://www.saucedemo.com/) using [Playwright](https://playwright.dev/).
+This project implements end-to-end (E2E) automated tests for [saucedemo.com](https://www.saucedemo.com/) using [Playwright](https://playwright.dev/).
+
+## Purpose
+
+The purpose of this project is to automate and validate key user flows and edge cases for saucedemo.com, as described in the test cases below. These tests ensure the login, cart, and checkout functionalities work as expected across multiple browsers.
+
+## Test Cases
+
+| Test ID         | User Story                                                                 | Expected Result                         | Status  |
+|-----------------|----------------------------------------------------------------------------|-----------------------------------------|---------|
+| LOGIN-001       | Login with valid credentials                                               | User logged in successfully             | Pass    |
+| LOGIN-002       | Error with invalid credentials                                             | Error message displayed                 | Pass    |
+| LOGIN-003       | Error when password is missing                                             | Error "Password is required"            | Pass    |
+| CART-001        | Add product to cart                                                        | Item added successfully                 | Pass    |
+| CART-002        | Remove product from cart                                                   | Product removed                         | Pass    |
+| CART-003        | Badge count updated correctly                                              | Correct badge count                     | Pass    |
+| CART-004        | Continue shopping from cart                                                | Back to product list                    | Pass    |
+| CART-005        | Proceed to checkout from cart                                              | Redirect to checkout page               | Pass    |
+| CART-NEG-001    | Cannot checkout with empty cart                                            | Checkout blocked                        | Failed  |
+| CART-NEG-002    | Should not see items in empty cart                                         | Empty cart page                         | Pass    |
+| CART-NEG-003    | When all items removed, cart is empty                                      | Cart cleared                            | Pass    |
+| CHECKOUT-001    | Complete checkout successfully                                             | Checkout completed                      | Pass    |
+| CHECKOUT-002    | Cancel checkout and return to cart                                         | Returned to cart                        | Pass    |
 
 ## Project Structure
 
@@ -73,7 +95,10 @@ Or open [playwright-report/index.html](playwright-report/index.html) in your bro
 
 Tests are automatically run on GitHub Actions via [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml).
 
-## Test Cases
+## Configuration
 
-- **Login:** Valid and invalid login scenarios ([`tests/Login.spec.ts`](tests/Login.spec.ts))
-- **Cart:** Add, remove, and verify products in the cart ([`tests/Cart
+Test settings are defined in [playwright.config.ts](playwright.config.ts).
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
